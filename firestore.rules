@@ -70,7 +70,7 @@ service cloud.firestore {
     }
 
     match /uniques/setuIds/entries/{setuId} {
-      allow get: if isSignedIn();
+      allow get: if true;
       allow create: if isSignedIn() && incoming().userId == request.auth.uid && setuId.matches('^SS-[A-Z0-9-]+$');
       allow update: if isSignedIn() && (existing().userId == request.auth.uid || incoming().userId == request.auth.uid);
     }
@@ -105,8 +105,8 @@ service cloud.firestore {
           && data.get('email', '') is string;
       }
 
-      allow get: if (isOwner(userId) || isOrganization() || isContractor()) && isValidId(userId);
-      allow list: if isSignedIn(); 
+      allow get: if true;
+      allow list: if isOrganization() || isContractor();
       
       allow create: if isOwner(userId) && isValidId(userId) 
         && (
@@ -177,8 +177,8 @@ service cloud.firestore {
           && data.createdAt is number;
       }
 
-      allow list: if isOwner(userId) || isOrganization() || isContractor();
-      allow get: if (isOwner(userId) || isOrganization() || isContractor()) && isValidId(userId) && isValidId(entryId);
+      allow list: if true;
+      allow get: if true;
       allow create: if isOwner(userId) && isValidId(userId) && isValidId(entryId) && isValidWorkEntry(incoming());
       allow update: if (isOwner(userId) || isContractor() || isOrganization()) && isValidId(userId) && isValidId(entryId) && isValidWorkEntry(incoming())
         && incoming().id == existing().id

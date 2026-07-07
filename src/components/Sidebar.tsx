@@ -75,14 +75,14 @@ export default function Sidebar({ activeSection, setActiveSection, isOpen, setIs
       initial={false}
       animate={{ width: isOpen ? 280 : 80 }}
       className={cn(
-        "bg-white border-r border-brand-ink/10 flex flex-col h-full relative z-40 transition-all duration-300",
+        "bg-white border-r border-brand-ink/10 flex flex-col h-full relative z-40 transition-all duration-300 shadow-3d-deep glass-panel",
         !isOpen && "items-center"
       )}
     >
       {/* Logo Area */}
       <div className="p-6 flex items-center gap-3 overflow-hidden">
         <div className={cn(
-          "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg",
+          "w-10 h-10 rounded-xl flex items-center justify-center text-white shrink-0 shadow-lg btn-3d",
           role === 'organization' ? "bg-brand-ink shadow-black/20" : 
           role === 'contractor' ? "bg-orange-500 shadow-orange-500/20" :
           "bg-brand-primary shadow-brand-primary/20"
@@ -112,10 +112,10 @@ export default function Sidebar({ activeSection, setActiveSection, isOpen, setIs
             className={cn(
               "w-full flex items-center gap-3 p-3 rounded-xl transition-all duration-200 group relative",
               activeSection === item.id 
-                ? (role === 'organization' ? "bg-brand-ink text-white shadow-lg shadow-black/20" : 
-                   role === 'contractor' ? "bg-orange-500 text-white shadow-lg shadow-orange-500/20" :
-                   "bg-brand-primary text-white shadow-lg shadow-brand-primary/20")
-                : "text-brand-muted hover:bg-brand-ink/5 hover:text-brand-ink"
+                ? (role === 'organization' ? "bg-brand-ink text-white shadow-lg shadow-black/20 btn-3d" :
+                   role === 'contractor' ? "bg-orange-500 text-white shadow-lg shadow-orange-500/20 btn-3d" :
+                   "bg-brand-primary text-white shadow-lg shadow-brand-primary/20 btn-3d")
+                : "text-brand-muted hover:bg-brand-ink/5 hover:text-brand-ink hover:scale-[1.02]"
             )}
           >
             <item.icon size={24} className="shrink-0" />
@@ -147,7 +147,7 @@ export default function Sidebar({ activeSection, setActiveSection, isOpen, setIs
         <button
           onClick={onLogout}
           className={cn(
-            "w-full flex items-center gap-3 p-3 rounded-xl text-red-500 hover:bg-red-500/10 transition-colors group relative",
+            "w-full flex items-center gap-3 p-3 rounded-xl text-red-500 hover:bg-red-500/10 hover:scale-[1.02] transition-all group relative",
             !isOpen && "justify-center"
           )}
         >

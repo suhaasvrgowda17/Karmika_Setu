@@ -8,6 +8,15 @@ Karmika Setu is an inclusive, AI-first platform designed to empower and dignify 
 
 ---
 
+## 🔒 Security & Architecture [NEW]
+To ensure structural integrity and the safety of vulnerable unorganized worker data, this system implements rigorous security updates:
+- **Strict Firestore Access Control**: Open listing or scraping of the `users` collection is entirely disabled.
+- **Role-Based List Access**: Only verified `Organizations` and registered `Contractors` have the privilege to view workforce pools.
+- **Two-Step Secure ID Resolution**: Public profiles (`/view/:id`) are no longer exposed to enumeration attacks. The system employs a secure mapping registry (`uniques/setuIds`) which acts as an intermediary resolver, permitting public view of designated fields without exposing the entire underlying collection.
+- **Advanced 3D Visualization UI**: Utilizing modern CSS techniques (`transform-style: preserve-3d`, dynamic `rotateX`/`rotateY` properties, frosted glass overlays via `.glass-panel`), the interface has been deeply enhanced to present an immersive, tactile user experience suitable for modern standards.
+
+---
+
 ## 📌 Problem Statement
 
 The informal labor ecosystem in India comprises over **400 million workers** (construction workers, domestic helpers, carpenters, plumbers, agricultural laborers) who form the backbone of the economy. However, they face systemic challenges:

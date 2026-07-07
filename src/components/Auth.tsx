@@ -234,7 +234,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
   };
 
   return (
-    <div className="min-h-screen bg-brand-paper flex items-center justify-center p-4">
+    <div className="min-h-screen bg-brand-paper flex items-center justify-center p-4 perspective-container">
       <AnimatePresence>
         {showForgotPassword ? (
           <motion.div 
@@ -242,7 +242,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
-            className="max-w-md w-full bg-white rounded-[2rem] shadow-xl border border-brand-ink/5 p-8"
+            className="max-w-md w-full bg-white rounded-[2rem] border border-brand-ink/10 p-8 shadow-3d-deep glass-panel card-3d-wrapper"
           >
             <div className="text-center mb-8">
               <div className="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto text-brand-primary mb-4">
@@ -287,7 +287,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
                   <button 
                     type="submit"
                     disabled={isLoading}
-                    className="w-full bg-brand-primary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all font-display uppercase tracking-widest text-xs"
+                    className="w-full bg-brand-primary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all font-display uppercase tracking-widest text-xs btn-3d"
                   >
                     {isLoading ? t.processing : t.sendResetLink || "Send Reset Link"}
                   </button>
@@ -307,7 +307,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
             key="auth-main"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="max-w-md w-full bg-white rounded-[2rem] shadow-xl border border-brand-ink/5 overflow-hidden"
+            className="max-w-md w-full bg-white rounded-[2rem] border border-brand-ink/5 overflow-hidden shadow-3d-deep glass-panel card-3d-wrapper"
           >
             <div className="p-8">
           <div className="flex items-center justify-between mb-8">
@@ -444,7 +444,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
             <button 
               type="submit"
               disabled={isLoading}
-              className="w-full bg-brand-primary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-brand-primary/20 disabled:opacity-50"
+              className="w-full bg-brand-primary text-white py-4 rounded-2xl font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-all shadow-lg shadow-brand-primary/20 disabled:opacity-50 btn-3d"
             >
               {isLoading ? t.processing : (
                 <>
@@ -468,7 +468,7 @@ export default function Auth({ onLogin, role, onBack, t, lang, onLanguageChange 
             <button 
               onClick={handleGoogleLogin}
               disabled={isLoading}
-              className="w-full bg-white border-2 border-brand-ink/5 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-brand-paper transition-all disabled:opacity-50"
+              className="w-full bg-white border-2 border-brand-ink/5 py-4 rounded-2xl font-bold flex items-center justify-center gap-3 hover:bg-brand-paper transition-all disabled:opacity-50 btn-3d"
             >
               <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-5 h-5" />
               <span className="text-xs uppercase tracking-widest font-black">{t.signInWithGoogle}</span>

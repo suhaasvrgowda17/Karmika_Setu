@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
 import { User, ShieldCheck, MapPin, Calendar, IndianRupee, Briefcase, Clock, Award, Globe, Printer, Download, CheckCircle2, Phone, Mail, Star, ExternalLink, FileText } from 'lucide-react';
-import { collection, query, where, getDocs, orderBy, limit } from 'firebase/firestore';
+import { collection, query, getDocs, orderBy, limit, doc, getDoc } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { UserProfile, WorkEntry, WorkCategory } from '../types';
 import Analysis from './sections/Analysis';
@@ -21,17 +21,32 @@ export default function PublicProfile({ setuId }: PublicProfileProps) {
   useEffect(() => {
     async function fetchData() {
       try {
-        const q = query(collection(db, 'users'), where('setuId', '==', setuId));
-        const snapshot = await getDocs(q);
-        if (snapshot.empty) {
+        // Securely fetch the userId associated with the setuId from uniques registry
+        const uniqueSetuIdRef = doc(db, 'uniques/setuIds/entries', setuId);
+        const uniqueSetuIdDoc = await getDoc(uniqueSetuIdRef);
+
+        if (!uniqueSetuIdDoc.exists()) {
           setError('Profile not found.');
           setLoading(false);
           return;
         }
-        const userData = snapshot.docs[0].data() as UserProfile;
+
+        const userId = uniqueSetuIdDoc.data().userId;
+
+        // Fetch the specific user document using the resolved userId
+        const userRef = doc(db, 'users', userId);
+        const userDoc = await getDoc(userRef);
+
+        if (!userDoc.exists()) {
+          setError('Profile data not found.');
+          setLoading(false);
+          return;
+        }
+
+        const userData = userDoc.data() as UserProfile;
         setProfile(userData);
 
-        const entriesRef = collection(db, `users/${userData.uid}/workEntries`);
+        const entriesRef = collection(db, `users/${userId}/workEntries`);
         const entriesQ = query(entriesRef, orderBy('createdAt', 'desc'), limit(10));
         const entriesSnapshot = await getDocs(entriesQ);
         setEntries(entriesSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WorkEntry)));
